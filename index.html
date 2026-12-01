@@ -266,6 +266,34 @@ footer .fl{display:flex;gap:28px}
 }
 .who i{display:grid;place-items:center;font:500 18px Fraunces,serif;font-style:normal;color:var(--deep)}
 .who i[style*="2A8079"]{color:#fff}
+
+/* above the fold fit */
+.hero{padding:40px 0 70px}
+.proof1{margin-bottom:16px}
+.hero h1{font-size:clamp(40px,4vw,52px)}
+.hero .sub{font-size:18px;margin:16px 0 18px}
+.vps{gap:8px;margin-bottom:26px}
+.fud{margin-top:14px}
+.req{padding:11px 22px}
+.mock{margin-bottom:56px}
+@media (max-height:720px) and (min-width:901px){
+ .hero{padding:24px 0 60px}
+ .hero h1{font-size:clamp(36px,3.4vw,44px)}
+ .hero .sub{font-size:16.5px;margin:12px 0 14px}
+ .vps{margin-bottom:18px}.vps li{font-size:15.5px}
+ .req{padding:8px 22px}
+}
+@media (max-width:900px){
+ .hero{padding:24px 0 100px}
+ .hero .w>div:first-child{display:flex;flex-direction:column}
+ .proof1{margin-bottom:14px}
+ .hero h1{font-size:36px}
+ .hero .sub{font-size:16px;margin:14px 0 18px}
+ .hero .ctas{order:1}.hero .fud{order:2}.hero .vps{order:3;margin:24px 0 0}
+ .hero .ctas{flex-wrap:nowrap;gap:8px}.hero .ctas .btn{padding:14px 10px;font-size:14.5px;width:auto;flex:1}
+ .hero .ctas .btn svg{display:none}
+}
+@media (max-width:900px){.hero .ctas{flex-wrap:wrap!important;gap:10px!important}.hero .ctas .btn{flex:1 1 100%!important;padding:13px 18px!important;font-size:15px!important}}
 </style>
 </head>
 <body>
