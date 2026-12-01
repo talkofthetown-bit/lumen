@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen | Customer feedback, ranked by revenue</title>
+<meta name="description" content="Lumen brings every customer request from Slack, support and sales calls into one place and ranks it by the revenue behind it, so you know exactly what to build next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0D3437;--teal:#1C6B66;--teal2:#2A8079;--mist:#DCEDE9;--mist2:#EEF6F3;--cream:#F7F3EC;--ink:#0F2A2B;--mut:#55706D;--line:#DCE4DF;--hl:#EFE59A;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.015em;margin:0;line-height:1.08}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:112px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--teal);color:#fff;font:700 16px Manrope;padding:16px 28px;border-radius:12px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--deep);transform:translateY(-1px)}
+.btn svg{width:16px;height:16px}
+.btn.sm{padding:11px 20px;font-size:14.5px;border-radius:10px}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid #B9CBC6}
+.btn.line:hover{background:#fff}
+.btn.light{background:#fff;color:var(--deep)}.btn.light:hover{background:var(--mist)}
+.eyebrow{display:inline-block;font:700 12.5px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.fud{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font:600 14px Manrope;color:var(--mut)}
+.fud span{display:inline-flex;align-items:center;gap:7px}
+.fud span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C6B66' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat}
+h2{font-size:54px}
+h2 em,h1 em{font-style:italic;color:var(--teal)}
+.lead{font-size:19px;color:var(--mut);max-width:640px;margin:22px 0 0}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cta-row{margin-top:44px}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(247,243,236,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font:500 25px Fraunces;letter-spacing:-.02em}
+.logo i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8FD3C7,var(--teal) 60%,var(--deep));display:block}
+.links{display:flex;gap:34px;font-weight:600;font-size:15px;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.navr{display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px}
+
+/* hero */
+.hero{padding:76px 0 100px}
+.hero .w{display:grid;grid-template-columns:1fr 1.08fr;gap:60px;align-items:center}
+.proof1{display:inline-flex;align-items:center;gap:10px;font:600 14px Manrope;color:var(--mut);margin-bottom:24px}
+.proof1 .av{display:flex}.proof1 .av b{width:28px;height:28px;border-radius:50%;border:2px solid var(--cream);margin-left:-9px;display:block}
+.proof1 .av b:first-child{margin-left:0}
+.stars{color:#C99A2E;letter-spacing:1.5px;font-size:14px}
+.hero h1{font-size:58px}
+.mark{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 2px}
+.hero .sub{font-size:19px;color:var(--mut);margin:24px 0 28px;max-width:530px}
+.vps{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:12px}
+.vps li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:16.5px}
+.vps li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* dashboard */
+.mock{position:relative;margin-bottom:70px}
+.dash{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -20px rgba(13,52,55,.25),0 4px 14px rgba(13,52,55,.06);overflow:hidden}
+.dash .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+.dash .bar b{font:500 19px Fraunces}
+.seg{display:flex;gap:4px;background:var(--mist2);padding:4px;border-radius:9px;font:700 12px Manrope;color:var(--mut)}
+.seg span{padding:5px 10px;border-radius:6px}.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.req{display:grid;grid-template-columns:1fr 150px 70px;gap:14px;align-items:center;padding:14px 22px;border-bottom:1px solid #EEF2EF;font-size:14px}
+.req:last-child{border-bottom:0}
+.req.h{font:700 11.5px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-top:12px;padding-bottom:10px;background:#FBFCFB}
+.req b{display:block;font-weight:700;font-size:14.5px}
+.req small{color:var(--mut);font-size:12.5px}
+.rv{height:8px;border-radius:9px;background:var(--mist);position:relative;overflow:hidden}
+.rv i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--teal)}
+.amt{font-weight:800;text-align:right;font-size:14px}
+.src{display:flex;gap:5px;margin-top:5px}
+.src span{font:700 10.5px Manrope;padding:2px 7px;border-radius:5px;background:var(--mist2);color:var(--teal)}
+.float{position:absolute;left:-40px;bottom:-96px;width:290px;background:var(--deep);color:#E5F1EE;border-radius:16px;padding:18px 20px;box-shadow:0 20px 40px -12px rgba(13,52,55,.45);font-size:13.5px;line-height:1.45}
+.float .t{display:flex;align-items:center;gap:8px;font:700 11.5px Manrope;letter-spacing:.1em;text-transform:uppercase;color:#8FD3C7;margin-bottom:8px}
+.float .t::before{content:"";width:7px;height:7px;border-radius:50%;background:#8FD3C7;box-shadow:0 0 0 4px rgba(143,211,199,.2)}
+.float b{color:#fff}
+.sync{position:absolute;right:-22px;top:-26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 15px;box-shadow:0 14px 30px -10px rgba(13,52,55,.25);font:600 13px Manrope;display:flex;align-items:center;gap:10px}
+.sync i{width:9px;height:9px;border-radius:50%;background:#3BB273;display:block}
+
+/* logos */
+.logos{padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FBF9F4}
+.logos p{text-align:center;font:600 14px Manrope;color:var(--mut);margin:0 0 24px}
+.lrow{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 56px;font:600 22px Manrope;color:#9BAEAA;letter-spacing:-.02em}
+.lrow span:nth-child(2){font-family:Fraunces;font-weight:500;font-style:italic}
+.lrow span:nth-child(4){letter-spacing:.14em;font-size:17px;font-weight:800}
+.lrow span:nth-child(5){font-family:Fraunces;font-weight:400}
+
+/* pain */
+.pain{background:var(--deep);color:#DCEAE6}
+.pain h2{color:#fff}.pain h2 em{color:#8FD3C7}.pain .eyebrow{color:#8FD3C7}
+.pain .top{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}
+.pain .top p{margin:0;color:#B4CBC6;font-size:18px}
+.scatter{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.sc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px}
+.sc .from{display:flex;align-items:center;justify-content:space-between;font:700 12px Manrope;letter-spacing:.08em;text-transform:uppercase;color:#8FD3C7;margin-bottom:12px}
+.sc .from span{color:#7E9A96;font-weight:600;letter-spacing:0;text-transform:none}
+.sc q{display:block;font:400 19px/1.4 Fraunces;color:#fff;quotes:none}
+.sc .lostlab{margin-top:14px;font-size:13px;color:#E8A98F;font-weight:600}
+.costs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid rgba(255,255,255,.14)}
+.costs div{padding:30px 26px 0 0}
+.costs b{display:block;font:400 54px/1 Fraunces;color:#fff}
+.costs span{display:block;margin-top:10px;color:#A9C2BD;font-size:15px;max-width:260px}
+
+/* testimonials */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px;text-align:left}
+.tm{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
+.tm.feat{background:var(--mist)}
+.tm h3{font-size:25px;line-height:1.2;margin:14px 0 14px}
+.tm p{margin:0 0 26px;color:var(--mut);font-size:16px;flex:1}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35;padding-top:20px;border-top:1px solid var(--line)}
+.who i{width:44px;height:44px;border-radius:50%;flex:none}
+.who b{display:block;font-size:15px}
+.who span{color:var(--mut)}
+
+/* value props */
+.vp{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:100px}
+.vp.flip .vis{order:2}
+.vp h3{font-size:42px;margin-bottom:20px}
+.vp p{color:var(--mut);font-size:18px;margin:0 0 24px}
+.chk{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:10px}
+.chk li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15.5px}
+.chk li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C6B66' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.vis{background:var(--mist);border-radius:24px;padding:34px;min-height:360px;display:flex;flex-direction:column;justify-content:center}
+.vis.dk{background:var(--deep)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;box-shadow:0 6px 18px -10px rgba(13,52,55,.25)}
+.card+.card{margin-top:10px}
+.card b{font-weight:700}
+.card small{display:block;color:var(--mut);font-size:12.5px}
+.flow{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;gap:0}
+.srcs{display:grid;gap:10px}
+.srcs .card{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.srcs .card+.card{margin-top:0}
+.ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 12px Manrope;color:#fff;flex:none}
+.arrow{height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 6px,transparent 6px 11px);position:relative;margin:0 6px}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left-color:var(--teal);border-right:0}
+.hub{background:var(--deep);color:#fff;border-radius:18px;padding:22px;text-align:center}
+.hub .logo{justify-content:center;color:#fff;font-size:22px;margin-bottom:10px}
+.hub b{display:block;font:400 40px/1 Fraunces}
+.hub span{font-size:13px;color:#A9C2BD}
+.rank .row{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center}
+.rank .n{font:400 22px Fraunces;color:var(--teal)}
+.pill{font:700 11.5px Manrope;padding:4px 9px;border-radius:6px;background:var(--mist2);color:var(--teal);white-space:nowrap}
+.pill.hot{background:var(--hl);color:#5E5208}
+.mail{background:#fff;border-radius:16px;padding:22px;font-size:14.5px;box-shadow:0 18px 36px -16px rgba(0,0,0,.4)}
+.mail .hd{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.mail h4{font:500 22px/1.2 Fraunces;margin:0 0 8px}
+.mail p{font-size:14.5px;color:var(--mut);margin:0 0 16px}
+.mail .b{display:inline-block;background:var(--teal);color:#fff;font:700 13px Manrope;padding:9px 16px;border-radius:8px}
+.notified{display:flex;align-items:center;gap:10px;margin-top:18px;color:#CFE3DF;font-size:14px}
+.notified .av{display:flex}.notified .av b{width:26px;height:26px;border-radius:50%;border:2px solid var(--deep);margin-left:-8px}
+.notified .av b:first-child{margin-left:0}
+
+
+.ph{position:relative;border-radius:24px;overflow:hidden;background:var(--mist);height:480px;margin-top:64px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .qc{position:absolute;left:32px;bottom:32px;max-width:420px;background:rgba(255,255,255,.95);border-radius:16px;padding:22px 24px;text-align:left;box-shadow:0 20px 40px -16px rgba(13,52,55,.4)}
+.ph .qc q{display:block;font:400 22px/1.3 Fraunces;quotes:none;margin-bottom:12px}
+.ph .qc span{font-size:14px;color:var(--mut);font-weight:600}
+@media (max-width:900px){.ph{height:420px}.ph .qc{left:14px;right:14px;bottom:14px;padding:18px}.ph .qc q{font-size:18px}}
+/* stats */
+.stats{background:var(--teal);color:#fff;padding:84px 0}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.stats b{display:block;font:400 64px/1 Fraunces}
+.stats span{display:block;margin-top:12px;color:#CFE7E2;font-size:15.5px;max-width:220px}
+.stats .w>div{border-left:1px solid rgba(255,255,255,.25);padding-left:24px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;text-align:left}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;position:relative}
+.step .n{font:400 15px Manrope;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.step .n::before{content:attr(data-n);width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:400 18px Fraunces}
+.step h3{font-size:26px;margin-bottom:10px}
+.step p{margin:0;color:var(--mut);font-size:16px}
+
+/* diff */
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;text-align:left;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.d{padding:34px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.d svg{width:28px;height:28px;stroke:var(--teal);margin-bottom:18px}
+.d h3{font-size:23px;margin-bottom:10px}
+.d p{margin:0;color:var(--mut);font-size:15.5px}
+
+/* pricing */
+.pricing{background:var(--mist2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan{display:grid;grid-template-columns:1.05fr 1fr;max-width:1000px;margin:60px auto 0;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;text-align:left;box-shadow:0 30px 60px -30px rgba(13,52,55,.3)}
+.plan .l{padding:44px}
+.plan .r{padding:44px;background:var(--deep);color:#CFE3DF;display:flex;flex-direction:column;justify-content:center}
+.price{font:400 64px/1 Fraunces;margin:14px 0 8px}
+.price small{font:600 17px Manrope;color:var(--mut)}
+.plan ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:11px}
+.plan li{display:flex;gap:10px;font-weight:600;font-size:15.5px}
+.plan li::before{content:"";width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C6B66' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.seal{width:84px;height:84px;border-radius:50%;border:1px solid #8FD3C7;display:grid;place-items:center;text-align:center;font:400 italic 14px/1.15 Fraunces;color:#8FD3C7;margin-bottom:22px}
+.plan .r h3{font-size:32px;color:#fff;margin-bottom:14px}
+.plan .r p{margin:0}
+.plan .r .note{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
+
+/* faq */
+.faq{max-width:820px;margin:56px auto 0;text-align:left}
+details{border-bottom:1px solid var(--line);padding:24px 2px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:500 21px Fraunces}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #B9CBC6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C6B66' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--mut);font-size:16.5px}
+
+/* final */
+.final{padding:0 0 112px}
+.final .box{background:var(--deep);border-radius:28px;padding:88px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.final .box::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(143,211,199,.22),transparent 65%);top:-260px;right:-160px}
+.final h2{color:#fff;font-size:60px;max-width:820px;margin:0 auto;position:relative}
+.final h2 em{color:#8FD3C7}
+.final p{font-size:19px;color:#B4CBC6;max-width:560px;margin:22px auto 36px;position:relative}
+.final .ctas{justify-content:center;position:relative}
+.final .fud{justify-content:center;color:#B4CBC6;position:relative}
+.final .btn.line{color:#fff;border-color:rgba(255,255,255,.35)}.final .btn.line:hover{background:rgba(255,255,255,.08)}
+footer{padding:44px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .fl{display:flex;gap:28px}
+
+@media (max-width:900px){
+ .w{padding:0 22px}
+ section{padding:76px 0}
+ .links,.navr .si{display:none}
+ nav .w{height:64px}.logo{font-size:22px}
+ .hero{padding:40px 0 96px}
+ .hero .w,.pain .top,.vp{grid-template-columns:1fr;gap:44px}
+ .hero h1{font-size:42px}
+ .hero .sub{font-size:17px}
+ h2{font-size:36px}
+ .lead{font-size:17px}
+ .ctas .btn{width:100%}
+ .vps li{font-size:15.5px}
+ .req{grid-template-columns:1fr 64px;padding:12px 16px}
+ .req .rv,.req.h span:nth-child(2){display:none}
+ .dash .bar{padding:14px 16px}.dash .bar b{font-size:17px}
+ .seg span:nth-child(3){display:none}
+ .float{left:-8px;bottom:-104px;width:260px}
+ .mock{margin-bottom:96px}
+ .sync{right:-6px;top:-24px}
+ .mock{margin:0 4px}
+ .lrow{gap:12px 30px;font-size:18px}
+ .scatter,.costs,.wall,.steps,.diff{grid-template-columns:1fr}
+ .costs div{padding:26px 0 0}
+ .costs b{font-size:44px}
+ .vp{margin-top:72px}
+ .vp .vis,.vp.flip .vis{order:-1}
+ .vp h3{font-size:31px}
+ .vis{padding:20px;min-height:0}
+ .flow{grid-template-columns:1fr;gap:16px}
+ .arrow{height:28px;width:2px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--teal) 0 6px,transparent 6px 11px)}
+ .arrow::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top-color:var(--teal);border-bottom:0}
+ .stats .w{grid-template-columns:1fr 1fr;gap:34px 20px}
+ .stats b{font-size:46px}
+ .stats .w>div{padding-left:16px}
+ .plan{grid-template-columns:1fr}
+ .plan .l,.plan .r{padding:30px 24px}
+ .price{font-size:54px}
+ summary{font-size:19px}
+ .final .box{padding:60px 22px}
+ .final h2{font-size:38px}
+ .final p{font-size:17px}
+ footer .w{flex-direction:column;text-align:center}
+}
+.who i{display:grid;place-items:center;font:500 18px Fraunces,serif;font-style:normal;color:var(--deep)}
+.who i[style*="2A8079"]{color:#fff}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+ <a class="logo" href="#"><i></i>Lumen</a>
+ <div class="links"><a href="#how">How it works</a><a href="#features">Product</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <div class="navr"><a class="si" href="#">Sign in</a><a class="btn sm" href="#pricing">Book a demo</a></div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="w">
+ <div>
+  <div class="proof1"><span class="av"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%239CCFC5%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%232B1D14%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%230D3437%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23E8B996%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23E8B996%22/%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E7C9A9%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23F7F3EC%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%237A4B2E%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%237A4B2E%22/%3E%3Cg%20fill%3D%22%231A1210%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2230%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2223%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2226%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2240%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%232A8079%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23DCEDE9%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23F3D2B3%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23F3D2B3%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%238A5A33%22/%3E%3C/svg%3E') center/cover"></b></span><span class="stars">★★★★★</span>Rated 4.9 by 600+ product teams</div>
+  <h1>Know exactly what to build next, <span class="mark">backed by revenue,</span> in 7 days.</h1>
+  <p class="sub">Stop guessing from the loudest Slack thread. Lumen pulls every customer request from support, sales calls and chat into one place and ranks it by the revenue behind it, so your roadmap finally matches what customers will pay for.</p>
+  <ul class="vps">
+   <li>Every request in one place, captured automatically</li>
+   <li>Ranked by the revenue and accounts asking for it</li>
+   <li>Customers told the moment you ship what they asked for</li>
+  </ul>
+  <div class="ctas"><a class="btn" href="#pricing">Start your free 30-day pilot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#how">See how it works</a></div>
+  <div class="fud"><span>Live in 10 minutes</span><span>No engineering needed</span><span>SOC 2 Type II</span></div>
+ </div>
+ <div class="mock">
+  <div class="sync"><i></i>Synced 2,418 conversations this week</div>
+  <div class="dash">
+   <div class="bar"><b>Top requests</b><div class="seg"><span class="on">By revenue</span><span>By votes</span><span>Newest</span></div></div>
+   <div class="req h"><span>Request</span><span>Revenue asking</span><span style="text-align:right">ARR</span></div>
+   <div class="req"><div><b>Salesforce two-way sync</b><div class="src"><span>Gong</span><span>Zendesk</span><span>Slack</span></div></div><div class="rv"><i style="width:94%"></i></div><div class="amt">$486k</div></div>
+   <div class="req"><div><b>SSO with Okta</b><div class="src"><span>Sales calls</span><span>Email</span></div></div><div class="rv"><i style="width:72%"></i></div><div class="amt">$371k</div></div>
+   <div class="req"><div><b>Bulk export to CSV</b><div class="src"><span>Intercom</span><span>Zendesk</span></div></div><div class="rv"><i style="width:48%"></i></div><div class="amt">$248k</div></div>
+   <div class="req"><div><b>Custom dashboard filters</b><div class="src"><span>Slack</span></div></div><div class="rv"><i style="width:31%"></i></div><div class="amt">$159k</div></div>
+   <div class="req"><div><b>Dark mode</b><div class="src"><span>Intercom</span></div></div><div class="rv"><i style="width:9%"></i></div><div class="amt">$22k</div></div>
+  </div>
+  <div class="float"><div class="t">Trending this week</div><b>6 enterprise accounts</b> asked for Salesforce sync. Together they're worth <b>$486k in ARR</b>, and 2 renew next month.</div>
+ </div>
+</div></header>
+
+<!-- SOCIAL PROOF 2 -->
+<div class="logos"><div class="w">
+ <p>Trusted by product teams at 600+ fast-growing SaaS companies</p>
+ <div class="lrow"><span>Northwind</span><span>Fieldnote</span><span>Pathway</span><span>ORBITAL</span><span>Cadence</span><span>Ledgerline</span></div>
+</div></div>
+
+<!-- PAIN -->
+<section class="pain"><div class="w">
+ <div class="top">
+  <div><span class="eyebrow">The old way</span><h2>Your best product ideas are <em>buried</em> in six different tools.</h2></div>
+  <p>A customer mentions a dealbreaker on a sales call. Support logs the same request for the fifth time. Someone drops it in Slack and it scrolls away. By planning day, you're building from gut feel and whoever argued the loudest, while the accounts that pay you the most quietly start looking elsewhere.</p>
+ </div>
+ <div class="scatter">
+  <div class="sc"><div class="from">Sales call <span>Gong · 3 weeks ago</span></div><q>"If you had Salesforce sync we'd roll this out to all 400 seats."</q><div class="lostlab">Never made it out of the call notes</div></div>
+  <div class="sc"><div class="from">Support ticket <span>Zendesk · #48213</span></div><q>"Is there any way to export everything at once? We're doing it by hand."</q><div class="lostlab">Closed as "workaround sent"</div></div>
+  <div class="sc"><div class="from">Slack <span>#customer-feedback</span></div><q>"Another big account asking about SSO, should we prioritise this?"</q><div class="lostlab">3 replies, no decision</div></div>
+ </div>
+ <div class="costs">
+  <div><b>73%</b><span>of customer requests never reach the product team</span></div>
+  <div><b>1 in 3</b><span>features shipped get little to no use after launch</span></div>
+  <div><b>6 hrs</b><span>a week PMs spend digging through tools for feedback</span></div>
+ </div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section class="center"><div class="w">
+ <span class="eyebrow">What product teams say</span>
+ <h2>Roadmaps people <em>actually</em> agree on</h2>
+ <div class="wall">
+  <div class="tm"><span class="stars">★★★★★</span><h3>"We stopped debating and started deciding."</h3><p>Planning used to be a two-hour argument. Now we open Lumen, sort by revenue and the top three are obvious. Our last quarter's roadmap was signed off in 20 minutes.</p><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%239CCFC5%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%231A1210%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%230D3437%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23A9714B%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23A9714B%22/%3E%3C/svg%3E') center/cover"></i><div><b>Priya Natarajan</b><span>Head of Product, Fieldnote</span></div></div></div>
+  <div class="tm feat"><span class="stars">★★★★★</span><h3>"It saved a $300k renewal in our first month."</h3><p>Lumen showed us one of our biggest accounts had asked for SSO four separate times. We shipped it in three weeks and they renewed for another two years.</p><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%232A8079%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23DCEDE9%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23F3D2B3%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23F3D2B3%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%233A2A1C%22/%3E%3C/svg%3E') center/cover"></i><div><b>James Whitfield</b><span>VP Product, Northwind</span></div></div></div>
+  <div class="tm"><span class="stars">★★★★★</span><h3>"I got my Fridays back."</h3><p>I used to spend most of Friday reading tickets and call transcripts. Lumen does it automatically and sends me a summary on Monday morning instead.</p><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E7C9A9%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%230D3437%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23E0AC85%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23E0AC85%22/%3E%3Cg%20fill%3D%22%234A2E1C%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2230%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2223%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2226%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2240%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E') center/cover"></i><div><b>Sofia Mendes</b><span>Senior PM, Cadence</span></div></div></div>
+ </div>
+ <div class="cta-row"><a class="btn" href="#pricing">Start your free 30-day pilot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<!-- VALUE PROPS -->
+<section id="features" style="padding-top:0"><div class="w">
+ <div class="center"><span class="eyebrow">The new way</span><h2>From scattered feedback to a <em>clear</em> roadmap</h2><p class="lead">Lumen does the digging, sorting and following up for you, so your team can spend its time building the right things.</p></div>
+
+ <div class="vp">
+  <div class="vis">
+   <div class="flow">
+    <div class="srcs">
+     <div class="card"><span class="ico" style="background:#4A154B">Sl</span><div><b>Slack</b><small>412 messages</small></div></div>
+     <div class="card"><span class="ico" style="background:#03363D">Ze</span><div><b>Zendesk</b><small>1,208 tickets</small></div></div>
+     <div class="card"><span class="ico" style="background:#5B3CC4">Go</span><div><b>Gong</b><small>96 sales calls</small></div></div>
+     <div class="card"><span class="ico" style="background:#1F8DED">In</span><div><b>Intercom</b><small>702 chats</small></div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="hub"><div class="logo"><i></i>Lumen</div><b>184</b><span>unique requests found</span></div>
+   </div>
+  </div>
+  <div>
+   <span class="eyebrow">Capture everything</span>
+   <h3>Every request, captured automatically.</h3>
+   <p>Connect the tools your team already uses and Lumen reads every ticket, chat and call transcript for you. It spots each request, groups duplicates together and links it to the customer who asked.</p>
+   <ul class="chk"><li>30+ integrations, set up in minutes</li><li>Duplicates merged automatically</li><li>Every request linked to the account</li></ul>
+   <a class="btn" href="#pricing">Connect your tools free</a>
+  </div>
+ </div>
+
+ <div class="vp flip">
+  <div class="vis rank">
+   <div class="card row"><span class="n">1</span><div><b>Salesforce two-way sync</b><small>14 accounts · 2 renewing soon</small></div><span class="pill hot">$486k ARR</span></div>
+   <div class="card row"><span class="n">2</span><div><b>SSO with Okta</b><small>9 accounts · 1 at risk</small></div><span class="pill hot">$371k ARR</span></div>
+   <div class="card row"><span class="n">3</span><div><b>Bulk export to CSV</b><small>31 accounts</small></div><span class="pill">$248k ARR</span></div>
+   <div class="card row"><span class="n">4</span><div><b>Custom dashboard filters</b><small>22 accounts</small></div><span class="pill">$159k ARR</span></div>
+  </div>
+  <div>
+   <span class="eyebrow">Prioritise with confidence</span>
+   <h3>Ranked by revenue, not by volume.</h3>
+   <p>Fifty free users asking for dark mode shouldn't outrank three enterprise accounts asking for SSO. Lumen connects to your CRM and shows exactly how much revenue is behind every request, and which accounts are close to renewal.</p>
+   <ul class="chk"><li>Revenue and account data from your CRM</li><li>Renewal and churn risk flags</li><li>Filter by plan, segment or region</li></ul>
+   <a class="btn" href="#pricing">See your top requests free</a>
+  </div>
+ </div>
+
+ <div class="vp">
+  <div class="vis dk">
+   <div class="mail">
+    <div class="hd"><span>From: Fieldnote Product Team</span><span>Just now</span></div>
+    <h4>Good news, Salesforce sync is live</h4>
+    <p>Hi Marcus, you asked for this back in March, so we wanted you to be the first to know. Your team can switch it on today.</p>
+    <span class="b">Turn it on</span>
+   </div>
+   <div class="notified"><span class="av"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%239CCFC5%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%232B1D14%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%230D3437%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23E8B996%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23E8B996%22/%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E7C9A9%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23F7F3EC%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%237A4B2E%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%237A4B2E%22/%3E%3Cg%20fill%3D%22%231A1210%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2230%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2223%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2226%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2240%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%232A8079%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23DCEDE9%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23F3D2B3%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23F3D2B3%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%238A5A33%22/%3E%3C/svg%3E') center/cover"></b></span>14 customers notified automatically</div>
+  </div>
+  <div>
+   <span class="eyebrow">Close the loop</span>
+   <h3>Tell customers the moment you ship it.</h3>
+   <p>When a feature goes live, Lumen automatically lets every customer who asked for it know, from your team, in your voice. They feel heard, adoption goes up and your renewals get a lot easier.</p>
+   <ul class="chk"><li>Automatic release emails</li><li>Written in your brand's voice</li><li>Track who turned it on</li></ul>
+   <a class="btn" href="#pricing">Start your free pilot</a>
+  </div>
+ </div>
+</div></section>
+
+<!-- STATS -->
+<div class="stats"><div class="w">
+ <div><b>6 hrs</b><span>saved per product manager every week</span></div>
+ <div><b>2.4×</b><span>more adoption of new features at launch</span></div>
+ <div><b>18%</b><span>lower churn among accounts whose requests shipped</span></div>
+ <div><b>10 min</b><span>average time to connect your first tools</span></div>
+</div></div>
+
+<!-- HOW IT WORKS -->
+<section class="center" id="how"><div class="w">
+ <span class="eyebrow">How it works</span>
+ <h2>Your first ranked roadmap in <em>3 simple steps</em></h2>
+ <div class="ph" style="height:420px"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80" alt="Team in a planning meeting around a table"></div>
+ <div class="steps">
+  <div class="step"><div class="n" data-n="1">Day 1</div><h3>Connect your tools</h3><p>Link Slack, your help desk, call recorder and CRM in a few clicks. No engineers, no code and nothing to install.</p></div>
+  <div class="step"><div class="n" data-n="2">Days 2 to 6</div><h3>Lumen does the sorting</h3><p>It reads your past 12 months of conversations, finds every request, merges duplicates and adds up the revenue behind each one.</p></div>
+  <div class="step"><div class="n" data-n="3">Day 7</div><h3>Plan with real data</h3><p>Walk into planning with a ranked list your whole team can see and agree on, then let Lumen tell customers when you ship.</p></div>
+ </div>
+ <div class="cta-row"><a class="btn" href="#pricing">Start your free 30-day pilot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<!-- DIFFERENTIATORS -->
+<section class="center" style="padding-top:0"><div class="w">
+ <span class="eyebrow">Why Lumen</span>
+ <h2>Built for product teams who sell to <em>businesses</em></h2>
+ <p class="lead">Most feedback tools count votes. Lumen understands that in B2B, who's asking matters as much as how many.</p>
+ <div class="ph"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80" alt="Product team working together around laptops"><div class="qc"><q>"Our last roadmap was signed off in 20 minutes. Nobody argued, because the numbers were right there."</q><span>Priya Natarajan, Head of Product at Fieldnote</span></div></div>
+ <div class="diff">
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><h3>Revenue-first ranking</h3><p>Every request is weighted by the real revenue and renewal dates behind it, straight from your CRM.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0zM12 7v5l3 2"/></svg><h3>No tagging by hand</h3><p>Lumen reads and sorts every conversation itself. Your support team doesn't have to change how they work.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-9 9 9 9 0 01-9-9 9 9 0 019-9c2.5 0 4.7 1 6.4 2.6L21 8M21 3v5h-5"/></svg><h3>12 months of history</h3><p>See trends from day one. Lumen analyses your past year of feedback the moment you connect.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></svg><h3>Churn risk alerts</h3><p>Get flagged when a high-value account keeps asking for something you haven't built yet.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2V4zM8 9h8M8 12h5"/></svg><h3>Close the loop for you</h3><p>Customers hear back automatically when you ship, so feedback stops feeling like a black hole.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h3>Enterprise-grade security</h3><p>SOC 2 Type II, GDPR compliant and encrypted end to end. Your customer data never trains AI models.</p></div>
+ </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="pricing center" id="pricing"><div class="w">
+ <span class="eyebrow">Pricing</span>
+ <h2>Try it on your real data, <em>free</em></h2>
+ <p class="lead">Start with a 30-day pilot using your own conversations. If it doesn't change how you plan, you don't pay a thing.</p>
+ <div class="plan">
+  <div class="l">
+   <b style="font-size:17px">Growth</b>
+   <div class="price">$499<small> / month</small></div>
+   <span style="color:var(--mut)">For product teams up to 10 people. Billed annually.</span>
+   <ul><li>Unlimited conversations and requests</li><li>30+ integrations including Salesforce and HubSpot</li><li>Revenue ranking and churn alerts</li><li>Automatic close-the-loop emails</li><li>Dedicated onboarding specialist</li></ul>
+   <a class="btn" href="#">Start your free 30-day pilot</a>
+   <div class="fud"><span>No card needed</span><span>Cancel anytime</span></div>
+  </div>
+  <div class="r">
+   <div class="seal">Our<br>promise</div>
+   <h3>Better decisions in 30 days, or it's free.</h3>
+   <p>If Lumen doesn't change at least one decision on your roadmap during your pilot, you walk away and pay nothing. We'll even export your data for you.</p>
+   <p class="note"><b style="color:#fff">Bigger team?</b> Enterprise plans include SSO, custom data residency and a named success manager. <a href="#" style="color:#8FD3C7;font-weight:700">Talk to sales →</a></p>
+  </div>
+ </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" class="center"><div class="w">
+ <span class="eyebrow">FAQ</span>
+ <h2>Questions product leaders <em>ask us</em></h2>
+ <div class="faq">
+  <details open><summary>How long does it take to get set up?</summary><p>Most teams connect their first tools in about 10 minutes. Lumen then analyses your past 12 months of conversations, and you'll have your first ranked list within a week.</p></details>
+  <details><summary>Does my support team have to tag anything?</summary><p>No. Lumen reads and sorts conversations on its own, so your support and sales teams keep working exactly the way they do today.</p></details>
+  <details><summary>Which tools does Lumen connect to?</summary><p>Over 30, including Slack, Zendesk, Intercom, Gong, HubSpot, Salesforce, Jira and Linear. If you use something else, our team will help you get it connected.</p></details>
+  <details><summary>Is our customer data safe?</summary><p>Yes. We're SOC 2 Type II certified and GDPR compliant, all data is encrypted, and your customer data is never used to train AI models.</p></details>
+  <details><summary>What happens after the 30-day pilot?</summary><p>If Lumen has helped, you move onto the Growth plan. If it hasn't changed a single roadmap decision, you pay nothing and we'll export your data for you.</p></details>
+ </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<div class="final"><div class="w"><div class="box">
+ <h2>Your next roadmap could be the <em>easiest</em> one you've ever planned.</h2>
+ <p>Join 600+ product teams building what their customers will actually pay for.</p>
+ <div class="ctas"><a class="btn light" href="#pricing">Start your free 30-day pilot</a><a class="btn line" href="#">Book a demo</a></div>
+ <div class="fud"><span>Live in 10 minutes</span><span>No card needed</span><span>Free if it doesn't help</span></div>
+</div></div></div>
+
+<footer><div class="w">
+ <a class="logo" href="#"><i></i>Lumen</a>
+ <div class="fl"><a href="#features">Product</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#">Security</a><a href="#">Contact</a></div>
+ <span>© 2026 Lumen · Photos from Unsplash</span>
+</div></footer>
+
+</body>
+</html>
